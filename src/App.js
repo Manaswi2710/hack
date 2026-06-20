@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Store from "./pages/Store";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
+
+  const [page, setPage] = useState("store");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {page === "store" && (
+        <Store setPage={setPage} />
+      )}
+
+      {page === "login" && (
+        <AdminLogin setPage={setPage} />
+      )}
+
+      {page === "dashboard" && (
+        <AdminDashboard setPage={setPage} />
+      )}
+    </>
   );
 }
 
